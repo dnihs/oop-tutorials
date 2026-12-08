@@ -1,4 +1,9 @@
-package uk.ac.westminster.products_api;
+package uk.ac.westminster.products_api.service;
+
+import uk.ac.westminster.products_api.exception.ProductNotFoundException;
+import uk.ac.westminster.products_api.model.DigitalProduct;
+import uk.ac.westminster.products_api.model.PhysicalProduct;
+import uk.ac.westminster.products_api.model.Product;
 
 import org.springframework.stereotype.Service;
 

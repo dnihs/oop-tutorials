@@ -1,7 +1,7 @@
 // A PhysicalProduct IS-A product because its a subclass of product and inherits fields and methods of Product class
 // A ShoppingCart HAS-A product. It is a collection of Products and not a subclass of products.
 
-package uk.ac.westminster.products_api;
+package uk.ac.westminster.products_api.model;
 
 public class PhysicalProduct extends Product implements Discountable{
     private double weightKg;
