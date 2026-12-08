@@ -3,8 +3,6 @@ package uk.ac.westminster.products_api.controller;
 import uk.ac.westminster.products_api.model.DigitalProduct;
 import uk.ac.westminster.products_api.model.Product;
 import uk.ac.westminster.products_api.service.ProductService;
-
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
@@ -16,9 +14,12 @@ import java.util.List;
 // The "/products/{id}" path is now mapped directly to method.
 
 public class ProductController {
+private final ProductService productService;
 
-    @Autowired
-    private ProductService productService;
+    public ProductController(ProductService productService) {
+        this.productService = productService;
+    }
+
 
     @GetMapping("/products")
     public List<Product> getAllProducts() {
