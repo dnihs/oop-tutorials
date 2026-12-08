@@ -1,9 +1,9 @@
 package uk.ac.westminster.products_api;
 
 import org.springframework.stereotype.Service;
+
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Optional;
 
 @Service
 public class ProductService {
@@ -30,13 +30,15 @@ public class ProductService {
         return product;
     }
 
-    public Optional<Product> getProductById(Long id) {
+    public Product getProductById(Long id) {
         return products.stream()
                 .filter(product -> product.getId().equals(id))
-                .findFirst();
+                .findFirst()
+                .orElseThrow(() -> new ProductNotFoundException(id));
     }
 
     public void deleteProduct(Long id) {
+        getProductById(id);
         products.removeIf(product -> product.getId().equals(id));
     }
 
@@ -52,11 +54,11 @@ public class ProductService {
                 .toList();
     }
 
-    public List<String> getAllSummaries(){
+    public List<String> getAllSummaries() {
         List<String> summaries = new ArrayList<>();
 
 
-        for (Product p : products){
+        for (Product p : products) {
             summaries.add(p.getSummary());
         }
         return summaries;
