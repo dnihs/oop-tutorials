@@ -52,7 +52,7 @@ public class InMemoryProductRepository implements ProductRepository {
 
     @Override
     public void delete(Long id) {
-
+        store.remove(id);
     }
 }
 
