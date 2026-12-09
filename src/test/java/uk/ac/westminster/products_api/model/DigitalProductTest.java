@@ -22,4 +22,57 @@ class DigitalProductTest {
                 () -> ebook.setPrice(-0.01));
     }
 
+    @Test
+    void shouldApplyOrdinaryDiscountWhenRateIsTenPercent() {
+        DigitalProduct ebook = new DigitalProduct(1L, "E-book", 9.99, "/dl/1", 4.2);
+
+        ebook.applyDiscount(0.10);
+
+        assertEquals(8.991, ebook.getDiscountedPrice(), 0.001);
+    }
+
+    @Test
+    void shouldKeepFullPriceWhenDiscountRateIsZero() {
+        DigitalProduct ebook = new DigitalProduct(1L, "E-book", 9.99, "/dl/1", 4.2);
+
+        ebook.applyDiscount(0.0);
+
+        assertEquals(9.99, ebook.getDiscountedPrice(), 0.001);
+    }
+
+    @Test
+    void shouldApplyMaxDiscountWhenRateIsTwentyPercent() {
+        DigitalProduct ebook = new DigitalProduct(1L, "E-book", 9.99, "/dl/1", 4.2);
+
+        ebook.applyDiscount(0.20);
+
+        assertEquals(7.992, ebook.getDiscountedPrice(), 0.001);
+    }
+
+    @Test
+    void shouldRejectNegativeDiscountRate() {
+        DigitalProduct ebook = new DigitalProduct(1L, "E-book", 9.99, "/dl/1", 4.2);
+
+        assertThrows(IllegalArgumentException.class,
+                () -> ebook.applyDiscount(-0.01));
+    }
+
+    @Test
+    void shouldRejectDiscountRateAboveTwentyPercent() {
+        DigitalProduct ebook = new DigitalProduct(1L, "E-book", 9.99, "/dl/1", 4.2);
+
+        assertThrows(IllegalArgumentException.class,
+                () -> ebook.applyDiscount(0.21));
+    }
+
+    @Test
+    void shouldKeepDiscountedPriceUnchangedWhenDiscountRejected() {
+        DigitalProduct ebook = new DigitalProduct(1L, "E-book", 9.99, "/dl/1", 4.2);
+
+        assertThrows(IllegalArgumentException.class,
+                () -> ebook.applyDiscount(0.21));
+
+        assertEquals(9.99, ebook.getDiscountedPrice(), 0.001);
+    }
+
 }
